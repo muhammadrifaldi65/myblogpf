@@ -12,18 +12,19 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20261006-hero-full">
 </head>
 <body>
-<a class="skip" href="#main">Lompat ke konten</a>
+<a class="skip" href="#main" data-i18n="skip">Lompat ke konten</a>
 
 <header class="masthead">
   <div class="shell masthead__inner">
-    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>ZHR</i></a>
+    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>WEB /APP</i></a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
-      <a href="/#tentang">About</a>
-      <a href="/#kerja">Project</a>
-      <a href="/blog">My Blog</a>
-      <a href="/#kontak">Contact</a>
+      <a href="/#tentang" data-i18n="about">Tentang</a>
+      <a href="/#kerja" data-i18n="projects">Proyek</a>
+      <a href="/blog" data-i18n="blog">Tulisan</a>
+      <a href="/#kontak" data-i18n="contact">Kontak</a>
     </nav>
+    <div class="language" role="group" aria-label="Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
@@ -46,7 +47,7 @@
   <section class="band band--cream" id="tentang">
     <div class="shell">
       <div class="band__head">
-        <h2 class="band__title">About</h2>
+        <h2 class="band__title" data-i18n="about">Tentang</h2>
       </div>
 
       <div class="prose-block" data-about></div>
@@ -58,8 +59,8 @@
   <section class="band" id="kerja">
     <div class="shell">
       <div class="band__head">
-        <h2 class="band__title">Project</h2>
-        <p class="band__note">Proyek yang paling mewakili cara saya bekerja.</p>
+        <h2 class="band__title" data-i18n="projects">Proyek</h2>
+        <p class="band__note" data-i18n="projectNote">Pekerjaan dan eksperimen yang saya kerjakan.</p>
       </div>
       <div class="works" data-projects></div>
     </div>
@@ -68,11 +69,11 @@
   <section class="band band--cream" id="tulisan">
     <div class="shell">
       <div class="band__head">
-        <h2 class="band__title">New Article</h2>
-        <a class="btn btn--ghost" href="/blog">Lihat Semua</a>
+        <h2 class="band__title" data-i18n="latest">Tulisan terbaru</h2>
+        <a class="btn btn--ghost" href="/blog" data-i18n="allPosts">Semua tulisan</a>
       </div>
       <div class="index" data-latest-posts>
-        <p class="loading">Memuat Article…</p>
+        <p class="loading" data-i18n="loading">Memuat tulisan…</p>
       </div>
     </div>
   </section>
@@ -80,7 +81,7 @@
 
 <footer class="colophon" id="kontak">
   <div class="shell">
-    <p style="margin:0 0 1rem;font-size:0.85rem;opacity:.7">Punya proyek atau sekadar ingin menyapa?</p>
+    <p class="colophon__intro" data-i18n="footer">Punya proyek atau ingin menyapa?</p>
     <a class="colophon__mail" data-site-email href="#"></a>
     <div class="colophon__grid">
       <span>© <span data-year></span> <span data-site="name"></span></span>

@@ -12,43 +12,44 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Lompat ke konten</a>
+<a class="skip" href="#main" data-i18n="skip">Lompat ke konten</a>
 
 <header class="masthead">
   <div class="shell masthead__inner">
-    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>ZHR</i></a>
+    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>WEB /APP</i></a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
-      <a href="/#tentang">About</a>
-      <a href="/#kerja">Project</a>
-      <a href="/blog" aria-current="page">My blog</a>
-      <a href="/#kontak">Contact</a>
+      <a href="/#tentang" data-i18n="about">Tentang</a>
+      <a href="/#kerja" data-i18n="projects">Proyek</a>
+      <a href="/blog" aria-current="page" data-i18n="blog">Tulisan</a>
+      <a href="/#kontak" data-i18n="contact">Kontak</a>
     </nav>
+    <div class="language" role="group" aria-label="Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
 <main id="main" class="band">
   <div class="shell">
     <div class="band__head">
-      <h1 class="band__title">My Blog</h1>
-      <p class="band__note">Catatan proses, percobaan, dan hal yang sedang dipelajari.</p>
+      <h1 class="band__title" data-i18n="blog">Tulisan</h1>
+      <p class="band__note" data-i18n="blogNote">Catatan proses, percobaan, dan hal yang sedang dipelajari.</p>
     </div>
 
     <div class="searchbox">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <circle cx="7" cy="7" r="5" stroke="currentColor"/><path d="M11 11l4 4" stroke="currentColor"/>
       </svg>
-      <input type="search" id="q" placeholder="Cari judul atau isi tulisan" aria-label="Cari tulisan">
+      <input type="search" id="q" placeholder="Cari judul atau isi tulisan" aria-label="Cari judul atau isi tulisan" data-i18n-placeholder="search">
     </div>
 
     <ul class="tagbar" data-tags></ul>
-    <div class="index" data-posts><p class="loading">Memuat tulisan…</p></div>
+    <div class="index" data-posts><p class="loading" data-i18n="loading">Memuat tulisan…</p></div>
   </div>
 </main>
 
 <footer class="colophon">
   <div class="shell">
-    <p style="margin:0 0 1rem;font-size:0.85rem;opacity:.7">Punya proyek atau sekadar ingin menyapa?</p>
+    <p class="colophon__intro" data-i18n="footer">Punya proyek atau ingin menyapa?</p>
     <a class="colophon__mail" data-site-email href="#"></a>
     <div class="colophon__grid">
       <span>© <span data-year></span> <span data-site="name"></span></span>

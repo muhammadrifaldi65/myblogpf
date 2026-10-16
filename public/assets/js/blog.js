@@ -30,7 +30,7 @@
     });
 
     if (!posts.length) {
-      list.innerHTML = `<div class="empty"><h3>Belum ada tulisan</h3><p>Tulisan pertama akan muncul di sini setelah kamu terbitkan dari panel admin.</p></div>`;
+      list.innerHTML = `<div class="empty"><h3>${t('noPosts')}</h3><p>${t('noPostsDetail')}</p></div>`;
       return;
     }
 
@@ -46,18 +46,18 @@
                   ${p.excerpt ? `<p class="entry__excerpt">${esc(p.excerpt)}</p>` : ''}
                 </div>
               </div>
-              <span class="entry__meta">${p.readingTime} menit baca</span>
+              <span class="entry__meta">${p.readingTime} ${t('read')}</span>
             </article>`
           )
           .join('')
-      : `<div class="empty"><h3>Tidak ada yang cocok</h3><p>Coba kata kunci lain atau hapus filter topik.</p></div>`;
+      : `<div class="empty"><h3>${t('noMatch')}</h3><p>${t('noMatchDetail')}</p></div>`;
   }
 
   function renderTags() {
     const tags = [...new Set(posts.flatMap((p) => p.tags || []))].sort((a, b) => a.localeCompare(b));
     if (!tags.length) return;
     tagbar.innerHTML =
-      `<li><button data-tag="" aria-pressed="${activeTag === ''}">Semua</button></li>` +
+      `<li><button data-tag="" aria-pressed="${activeTag === ''}">${t('all')}</button></li>` +
       tags
         .map(
           (t) =>
@@ -85,12 +85,13 @@
       render();
     }, 150);
   });
+  document.addEventListener('languagechange', () => { renderTags(); render(); });
 
   try {
     posts = await postsRequest;
     renderTags();
     render();
   } catch {
-    list.innerHTML = `<div class="empty"><h3>Tulisan gagal dimuat</h3><p>Periksa koneksi lalu muat ulang halaman.</p></div>`;
+    list.innerHTML = `<div class="empty"><h3>${t('loadError')}</h3><p>${t('loadErrorDetail')}</p></div>`;
   }
 })();

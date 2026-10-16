@@ -11,18 +11,19 @@
 <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<a class="skip" href="#main">Lompat ke konten</a>
+<a class="skip" href="#main" data-i18n="skip">Lompat ke konten</a>
 
 <header class="masthead">
   <div class="shell masthead__inner">
-    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>ZHR</i></a>
+    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>WEB /APP</i></a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
-      <a href="/#tentang">About</a>
-      <a href="/#kerja">Project</a>
-      <a href="/blog" aria-current="page">My Blog</a>
-      <a href="/#kontak">Contact</a>
+      <a href="/#tentang" data-i18n="about">Tentang</a>
+      <a href="/#kerja" data-i18n="projects">Proyek</a>
+      <a href="/blog" aria-current="page" data-i18n="blog">Tulisan</a>
+      <a href="/#kontak" data-i18n="contact">Kontak</a>
     </nav>
+    <div class="language" role="group" aria-label="Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
@@ -34,7 +35,7 @@
 
 <footer class="colophon">
   <div class="shell">
-    <p style="margin:0 0 1rem;font-size:0.85rem;opacity:.7">Punya proyek atau sekadar ingin menyapa?</p>
+    <p class="colophon__intro" data-i18n="footer">Punya proyek atau ingin menyapa?</p>
     <a class="colophon__mail" data-site-email href="#"></a>
     <div class="colophon__grid">
       <span>© <span data-year></span> <span data-site="name"></span></span>

@@ -7,11 +7,12 @@
     const site = await api.get('/api/site');
     paintSite(site);
 
-    // Judul hero: nama dimiringkan supaya jadi pusat perhatian halaman
+    // Nama dan bidang kerja sebagai titik masuk, bukan kalimat jabatan panjang.
     const title = document.querySelector('[data-hero-title]');
-    if (title) {
-      title.innerHTML = `${esc(site.role || '')} <em>${esc(site.name || '')}</em>`;
-    }
+    if (title) title.innerHTML = `<span class="hero__hello">${document.documentElement.lang === 'en' ? 'Hello, I’m' : 'Halo, saya'}</span>${esc(site.name || '')}<span class="hero__role">${esc(site.role || '')}</span>`;
+    document.addEventListener('languagechange', () => {
+      if (title) title.innerHTML = `<span class="hero__hello">${document.documentElement.lang === 'en' ? 'Hello, I’m' : 'Halo, saya'}</span>${esc(site.name || '')}<span class="hero__role">${esc(site.role || '')}</span>`;
+    });
 
     if (site.heroCover) {
       const bg = document.querySelector('[data-hero-bg]');
@@ -75,7 +76,7 @@
                 : `<article class="work">${inner}</article>`;
             })
             .join('')
-        : `<div class="empty"><h3>Belum ada proyek</h3><p>Tambahkan proyek pertamamu lewat panel admin di menu Profil.</p></div>`;
+        : `<div class="empty"><h3>${t('noProjects')}</h3><p>${t('noProjectsDetail')}</p></div>`;
     }
 
     const socials = document.querySelector('[data-socials]');
@@ -91,26 +92,30 @@
 
   // Tiga tulisan terbaru
   const box = document.querySelector('[data-latest-posts]');
-  try {
-    const posts = await latestPostsRequest;
+  let posts = [];
+  function renderLatest() {
     box.innerHTML = posts.length
-      ? posts
-          .map(
-            (p) => `<article class="entry">
-              <time class="entry__date" datetime="${esc(p.date)}">${shortDate(p.date)}</time>
-              <div class="entry__body">
-                ${p.cover ? `<a class="entry__thumb" href="/blog/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(thumb(p.cover, 400))}" alt="" loading="lazy" decoding="async"></a>` : ''}
-                <div>
-                  <h3 class="entry__title"><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h3>
-                  ${p.excerpt ? `<p class="entry__excerpt">${esc(p.excerpt)}</p>` : ''}
-                </div>
-              </div>
-              <span class="entry__meta">${p.readingTime} menit baca</span>
-            </article>`
-          )
-          .join('')
-      : `<div class="empty"><h3>Belum ada tulisan</h3><p>Tulisan yang kamu terbitkan dari panel admin akan muncul di sini.</p></div>`;
+      ? posts.map((p) => `<article class="entry">
+          <time class="entry__date" datetime="${esc(p.date)}">${shortDate(p.date)}</time>
+          <div class="entry__body">
+            ${p.cover ? `<a class="entry__thumb" href="/blog/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(thumb(p.cover, 400))}" alt="" loading="lazy" decoding="async"></a>` : ''}
+            <div><h3 class="entry__title"><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h3>
+            ${p.excerpt ? `<p class="entry__excerpt">${esc(p.excerpt)}</p>` : ''}</div>
+          </div><span class="entry__meta">${p.readingTime} ${t('read')}</span>
+        </article>`).join('')
+      : `<div class="empty"><h3>${t('noPosts')}</h3><p>${t('noPostsDetail')}</p></div>`;
+  }
+  document.addEventListener('languagechange', () => {
+    renderLatest();
+    if (!document.querySelector('[data-projects] .work')) {
+      const works = document.querySelector('[data-projects]');
+      if (works) works.innerHTML = `<div class="empty"><h3>${t('noProjects')}</h3><p>${t('noProjectsDetail')}</p></div>`;
+    }
+  });
+  try {
+    posts = await latestPostsRequest;
+    renderLatest();
   } catch {
-    box.innerHTML = `<div class="empty"><h3>Tulisan gagal dimuat</h3><p>Coba muat ulang halaman ini.</p></div>`;
+    box.innerHTML = `<div class="empty"><h3>${t('loadError')}</h3><p>${t('loadErrorDetail')}</p></div>`;
   }
 })();

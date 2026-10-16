@@ -188,17 +188,18 @@ button {
   .nav {
     position: fixed;
     inset: 0 0 auto 0;
-    top: 60px;
+    top: 100%;
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
     background: var(--cream);
     border-bottom: 1px solid var(--rule);
     padding: 0.5rem var(--gutter) 1.5rem;
+    visibility: hidden;
     transform: translateY(-120%);
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.4s var(--ease), visibility 0.4s;
   }
-  .nav[data-open="true"] { transform: translateY(0); }
+  .nav[data-open="true"] { transform: translateY(0); visibility: visible; }
   .nav a {
     width: 100%;
     font-size: var(--step-1);
@@ -1002,6 +1003,63 @@ button {
   padding-block: 2rem;
 }
 
+/* Identitas publik: tipografi teknis, biru arsip, aksen layar. Admin tetap memakai sistem lamanya. */
+body:has(.hero), body:has(.searchbox), body:has(.article) {
+  --paper: #f3f5f8;
+  --cream: #e8edf3;
+  --cream-deep: #dce5ee;
+  --ink: #15283c;
+  --ink-soft: #415770;
+  --ink-faint: #61758a;
+  --rule: #bac9d7;
+  --font-display: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+}
+body:has(.hero) .masthead, body:has(.searchbox) .masthead, body:has(.article) .masthead { backdrop-filter: blur(16px); }
+body:has(.hero) .wordmark, body:has(.searchbox) .wordmark, body:has(.article) .wordmark { font-weight: 500; letter-spacing: -.06em; }
+.wordmark i { font-family: var(--font-body); font-size: .55rem; letter-spacing: .14em; font-style: normal; font-weight: 500; }
+.language { display: flex; align-items: center; gap: .15rem; border: 1px solid var(--rule); padding: .2rem; flex: none; }
+.language button { border: 0; background: transparent; padding: .35rem .55rem; font-size: .72rem; color: var(--ink-soft); }
+.language button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.language button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+body:has(.hero) .hero { min-height: min(48rem, 82svh); background: #d9e4ee; border-bottom: 1px solid var(--rule); }
+body:has(.hero) .hero__bg { filter: grayscale(.85) contrast(.8); opacity: .32; }
+body:has(.hero) .hero__bg::after { background: linear-gradient(90deg, #d9e4ee 4%, rgba(217,228,238,.88) 48%, rgba(217,228,238,.45)); }
+body:has(.hero) .hero__grid { align-items: center; }
+body:has(.hero) .hero__title { font-weight: 500; font-size: clamp(4.5rem, 12vw, 10rem); letter-spacing: -.085em; line-height: .84; margin: 0 0 2rem; overflow-wrap: anywhere; }
+.hero__hello, .hero__role { display: block; font-size: clamp(.85rem, 1.4vw, 1.1rem); letter-spacing: .02em; line-height: 1.5; font-weight: 400; }
+.hero__hello { margin-bottom: 1rem; }
+.hero__role { margin-top: 1.5rem; padding-left: 1rem; border-left: 3px solid #386b99; max-width: 32ch; }
+body:has(.hero) .hero__lede { font-size: clamp(1rem, 2vw, 1.3rem); max-width: 45ch; text-shadow: none; }
+body:has(.hero) .portrait { width: clamp(13rem, 25vw, 20rem); aspect-ratio: 4/5; border: 8px solid var(--paper); box-shadow: 1rem 1rem 0 #9bb3c9; transform: rotate(2deg); }
+body:has(.hero) .portrait img { filter: none; }
+body:has(.hero) .portrait:hover img { transform: none; }
+body:has(.hero) .band__title, body:has(.searchbox) .band__title { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; letter-spacing: -.065em; }
+body:has(.hero) .work, body:has(.hero) .chips li, body:has(.searchbox) .tagbar button, body:has(.hero) .btn { border-radius: 0; box-shadow: none; }
+body:has(.hero) .work:hover { transform: none; border-color: var(--ink); box-shadow: none; }
+body:has(.hero) .entry::before, body:has(.searchbox) .entry::before { background: #dce8f3; }
+body:has(.hero) .entry__title, body:has(.searchbox) .entry__title { font-family: var(--font-body); font-weight: 500; letter-spacing: -.045em; }
+body:has(.searchbox) main.band { min-height: 70svh; padding-top: clamp(4rem, 9vw, 8rem); }
+body:has(.searchbox) .band__head { display: block; padding-bottom: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--rule); }
+body:has(.searchbox) .band__note { margin-top: 1.25rem; max-width: 45ch; font-size: var(--step-0); color: var(--ink-soft); }
+body:has(.searchbox) .searchbox { max-width: 100%; border: 1px solid var(--rule); padding: .7rem 1rem; background: #fff; }
+body:has(.searchbox) .searchbox:focus-within { outline: 2px solid #386b99; outline-offset: 2px; }
+body:has(.searchbox) .searchbox input { outline: none; }
+body:has(.article) .article__head { max-width: 50rem; margin-bottom: 3rem; }
+body:has(.article) .article__title { max-width: 20ch; font-size: clamp(2.7rem, 7vw, 6rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.05; margin-top: 1.5rem; }
+body:has(.article) .prose { margin-inline: auto; font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.8; }
+body:has(.article) .prose h2, body:has(.article) .prose h3 { font-family: var(--font-body); font-weight: 500; letter-spacing: -.04em; }
+.colophon__intro { margin: 0 0 1rem; font-size: .85rem; opacity: .8; }
+body:has(.hero) .colophon__mail, body:has(.searchbox) .colophon__mail, body:has(.article) .colophon__mail { font-family: var(--font-body); font-weight: 500; letter-spacing: -.055em; }
+@media (max-width: 720px) {
+  body:has(.hero) .hero { min-height: auto; }
+  body:has(.hero) .hero__title { font-size: clamp(4rem, 17vw, 7rem); }
+  body:has(.hero) .portrait { margin-top: 1rem; }
+  .masthead__inner { flex-wrap: wrap; gap: 0.5rem; }
+  .masthead__inner .nav__toggle { margin-left: auto; }
+  .masthead__inner .language { order: 3; }
+  body:has(.hero) .entry__title, body:has(.searchbox) .entry__title { font-size: 1.45rem; }
+}
 /* =========================================================
    Panel admin
    ========================================================= */
