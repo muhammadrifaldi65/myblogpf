@@ -1,15 +1,19 @@
-require('dotenv').config();
+import 'dotenv/config';
 
-const express = require('express');
-const compression = require('compression');
-const cookieParser = require('cookie-parser');
-const jwt = require('jsonwebtoken');
-const crypto = require('crypto');
-const fs = require('fs');
-const path = require('path');
-const ImageKit = require('imagekit');
-const db = require('./db');
-const translator = require('./translator');
+import express from 'express';
+import compression from 'compression';
+import cookieParser from 'cookie-parser';
+import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import ImageKit from 'imagekit';
+import db from './db.js';
+import translator from './translator.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -1358,7 +1362,8 @@ app.use((err, req, res, next) => {
   res.status(500).send('Terjadi masalah di server.');
 });
 
-if (require.main === module) {
+const isMain = Boolean(process.argv[1] && path.resolve(process.argv[1]) === __filename);
+if (isMain) {
   db.ensureSchema()
     .then(() => {
       app.listen(PORT, () => {
@@ -1375,4 +1380,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = app;
+export default app;

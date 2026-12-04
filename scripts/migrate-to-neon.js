@@ -10,11 +10,14 @@
  * sebelum menjalankan ini.
  */
 
-require('dotenv').config();
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const db = require('../db');
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { fileURLToPath } from 'url';
+import db from '../db.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SITE_FILE = path.join(__dirname, '..', 'data', 'site.json');
 const POSTS_FILE = path.join(__dirname, '..', 'data', 'posts.json');

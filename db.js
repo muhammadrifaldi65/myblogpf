@@ -1,4 +1,5 @@
-const { Pool } = require('pg');
+import pg from 'pg';
+const { Pool } = pg;
 
 if (!process.env.DATABASE_URL) {
   console.warn(
@@ -433,7 +434,7 @@ async function clearLoginAttempt(ip) {
   await query('DELETE FROM login_attempts WHERE ip = $1', [ip]);
 }
 
-module.exports = {
+export default {
   query,
   ensureSchema,
   DEFAULT_SITE,

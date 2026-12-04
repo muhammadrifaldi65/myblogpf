@@ -271,7 +271,14 @@ async function translateSiteFields(site, from = 'id', to = 'en') {
   };
 }
 
-module.exports = {
+export {
+  translateText,
+  translateStringList,
+  translatePostFields,
+  translateSiteFields
+};
+
+export default {
   translateText,
   translateStringList,
   translatePostFields,
