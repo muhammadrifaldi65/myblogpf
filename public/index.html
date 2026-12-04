@@ -1,96 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portofolio</title>
-<meta name="description" content="Portofolio dan catatan pribadi.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="icon" href="../assets/img/imagelogo.ico" type="image/x-icon">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261006-hero-full">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+        var l = localStorage.getItem('language');
+        if (l === 'en' || l === 'id') {
+          document.documentElement.lang = l;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-BG80xruK.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preact-ClAWKUkh.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CU5s_Fqi.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Lompat ke konten</a>
-
-<header class="masthead">
-  <div class="shell masthead__inner">
-    <a class="wordmark" href="/"><span data-site="name">Portofolio</span><i>WEB /APP</i></a>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav">
-      <a href="/#tentang" data-i18n="about">Tentang</a>
-      <a href="/#kerja" data-i18n="projects">Proyek</a>
-      <a href="/blog" data-i18n="blog">Tulisan</a>
-      <a href="/#kontak" data-i18n="contact">Kontak</a>
-    </nav>
-    <div class="language" role="group" aria-label="Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero">
-    <div class="hero__bg" data-hero-bg hidden></div>
-    <div class="shell">
-      <div class="hero__grid">
-        <div>
-          <h1 class="hero__title" data-hero-title>Halo.</h1>
-          <p class="hero__lede" data-site="tagline"></p>
-        </div>
-        <figure class="portrait" data-portrait hidden>
-          <img alt="" data-site-avatar>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--cream" id="tentang">
-    <div class="shell">
-      <div class="band__head">
-        <h2 class="band__title" data-i18n="about">Tentang</h2>
-      </div>
-
-      <div class="prose-block" data-about></div>
-      <ul class="chips" data-skills></ul>
-      <ul class="timeline" data-experience></ul>
-    </div>
-  </section>
-
-  <section class="band" id="kerja">
-    <div class="shell">
-      <div class="band__head">
-        <h2 class="band__title" data-i18n="projects">Proyek</h2>
-        <p class="band__note" data-i18n="projectNote">Pekerjaan dan eksperimen yang saya kerjakan.</p>
-      </div>
-      <div class="works" data-projects></div>
-    </div>
-  </section>
-
-  <section class="band band--cream" id="tulisan">
-    <div class="shell">
-      <div class="band__head">
-        <h2 class="band__title" data-i18n="latest">Tulisan terbaru</h2>
-        <a class="btn btn--ghost" href="/blog" data-i18n="allPosts">Semua tulisan</a>
-      </div>
-      <div class="index" data-latest-posts>
-        <p class="loading" data-i18n="loading">Memuat tulisan…</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="colophon" id="kontak">
-  <div class="shell">
-    <p class="colophon__intro" data-i18n="footer">Punya proyek atau ingin menyapa?</p>
-    <a class="colophon__mail" data-site-email href="#"></a>
-    <div class="colophon__grid">
-      <span>© <span data-year></span> <span data-site="name"></span></span>
-      <ul class="colophon__links" data-socials></ul>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js"></script>
-<script src="/assets/js/home.js"></script>
+  <div id="app"></div>
 </body>
 </html>
